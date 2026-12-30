@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-kk-free-data",
   "version": "1.0.0",
-  "description": "Launch a local KK Free Data 0.1f experimental installation from DSH in the system browser or DSH's right sidebar.",
+  "description": "Launch a local KK Free Data 0.1f experimental installation from DSH — local visualization of U.S. inpatient surgery trends, 2016–2023 — in the system browser or DSH's right sidebar.",
   "license": "MIT",
   "author": "Jiakai",
   "keywords": [
@@ -10,6 +10,7 @@
     "kk-free-data",
     "streamlit",
     "medical-data",
+    "surgery-trends",
     "launcher"
   ],
   "homepage": "https://github.com/chaos1230/dsh-plugin-kk-free-data#readme",

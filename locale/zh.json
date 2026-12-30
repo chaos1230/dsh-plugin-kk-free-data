@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "KK Free Data",
-    "description": "在 DSH 中一键启动本地 KK Free Data 0.1f 实验版：点击左侧栏底部的 “KK Free Data” 在主浏览器打开原版界面（推荐，下载正常）；点击该行右侧的小面板按钮，可在当前会话的右侧 Browser 标签中打开原版界面。插件会启动或复用 127.0.0.1:8501 上的本地 Streamlit 服务，启用时预先启动，停用或卸载时只停止由插件启动的进程。前提：本机已安装 KK Free Data 0.1f 及其 Python .venv，插件不包含应用与数据；默认自动查找 ~/KK Free Data、~/Desktop/KK Free Data 等目录，也可在插件配置的 appDir 或环境变量 KK_FREE_DATA_DIR 中指定。注意：DSH 右侧栏 Browser 会拦截所有下载（PDF 手册、CSV、原始数据链接），需要下载时请使用主按钮或 Browser 工具栏的“用系统浏览器打开”。原始数据匹配、查询和趋势图仍在原界面内完成，数据不上传。",
+    "description": "在 DSH 中一键启动本地 KK Free Data 0.1f 实验版，本地可视化 2016–2023 美国住院手术量趋势：点击左侧栏底部的 “KK Free Data” 在主浏览器打开原版界面（推荐，下载正常）；点击该行右侧的小面板按钮，可在当前会话的右侧 Browser 标签中打开原版界面。插件会启动或复用 127.0.0.1:8501 上的本地 Streamlit 服务，启用时预先启动，停用或卸载时只停止由插件启动的进程。前提：本机已安装 KK Free Data 0.1f 及其 Python .venv，插件不包含应用与数据；默认自动查找 ~/KK Free Data、~/Desktop/KK Free Data 等目录，也可在插件配置的 appDir 或环境变量 KK_FREE_DATA_DIR 中指定。注意：DSH 右侧栏 Browser 会拦截所有下载（PDF 手册、CSV、原始数据链接），需要下载时请使用主按钮或 Browser 工具栏的“用系统浏览器打开”。原始数据匹配、查询和趋势图仍在原界面内完成，数据不上传。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

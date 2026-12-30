@@ -1,10 +1,24 @@
-# KK Free Data for DSH
+# KK Free Data for DSH（2016–2023，美国住院手术量趋势）
+
+**在 DeepSeek Harness（DSH）里一键打开本机的 KK Free Data 0.1f 实验版。**
+
+100%项目 = 95% AI 匠心巨作 + 1% 灵感 + 1% 逻辑链 + 1% 器械热爱 + 2% 燃烧 token
+
+2016–2023 年，全美住院手术趋势表。仅供个人研究、学习使用。
 
 ![在 DSH 右侧浏览器中打开 KK Free Data 0.1f 实验版](preview.svg)
 
-在 DeepSeek Harness（DSH）里一键打开本机的 **KK Free Data 0.1f 实验版**。
+## 本地可视化：2016–2023 美国住院手术量趋势
 
-这是一个轻量“启动器”插件：它不重写、也不包含 KK Free Data 应用本体或任何数据，只负责在 DSH 中启动或复用本机的 Streamlit 服务，并把原版界面打开给你。
+在本地完成 CCSR / ICD-10-PCS 条件筛选、加权年度合计趋势和明细表格查看；原始数据匹配、查询与图表计算都在本机界面内完成。插件本身只作为启动器。
+
+![按 CCSR 与 PCS 条件筛选手术](images/query-ccsr-pcs.png)
+
+![ICD-10-PCS 代码与中文描述表格](images/icd-pcs-table.png)
+
+![2016–2023 年年度合计趋势](images/annual-trend.png)
+
+![在 PCS 第 4 位选择身体部位](images/query-body-part.png)
 
 ## 它能做什么
 

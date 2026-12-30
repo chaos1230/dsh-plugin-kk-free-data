@@ -1,10 +1,22 @@
-# KK Free Data for DSH
+# KK Free Data for DSH (U.S. Inpatient Surgery Trends, 2016–2023)
+
+**Open a local KK Free Data 0.1f experimental installation from DeepSeek Harness (DSH) with one click.**
+
+Local visualization of U.S. inpatient surgery trends, 2016–2023. For personal research and study only.
 
 ![KK Free Data 0.1f experimental opened in DSH's right-sidebar Browser](preview.svg)
 
-Open your local **KK Free Data 0.1f experimental** app from inside DeepSeek Harness (DSH) in one click.
+## Local visualization: U.S. inpatient surgery trends, 2016–2023
 
-This is a lightweight **launcher**: it does not rewrite, bundle, or redistribute the KK Free Data app or any data. It only starts or reuses the local Streamlit service and opens the original interface for you.
+CCSR / ICD-10-PCS filters, weighted annual totals, and detail tables are computed locally; raw-data matching, queries, and charts stay inside the app on your machine. This plugin is only the launcher.
+
+![Filter procedures by CCSR and PCS](images/query-ccsr-pcs.png)
+
+![ICD-10-PCS codes with descriptions and Chinese translations](images/icd-pcs-table.png)
+
+![Weighted annual total trend, 2016–2023](images/annual-trend.png)
+
+![Choose the body part in PCS position 4](images/query-body-part.png)
 
 ## What it does
 
