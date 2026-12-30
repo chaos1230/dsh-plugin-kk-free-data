@@ -2,7 +2,12 @@
 
 **在 DeepSeek Harness（DSH）里一键打开本机的 KK Free Data 0.1f 实验版。**
 
-本插件是一个“启动器”：它不重写、也不包含 KK Free Data 应用本身。启用后，DSH 左侧栏底部会出现 **KK Free Data** 入口；点击后由插件启动或复用本机的 Streamlit 服务，并在系统浏览器或 DSH 右侧栏打开原版界面。
+100%项目 = 95% AI 匠心巨作 + 1% 灵感 + 1% 逻辑链 + 1% 器械热爱 + 2% 燃烧 token
+
+2016-2023年，全美住院手术趋势表
+
+U.S. Inpatient Surgery Trends, 2016–2023 
+
 
 ![在 DSH 右侧栏中打开 KK Free Data](docs/preview.svg)
 
