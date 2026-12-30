@@ -2,7 +2,12 @@
 
 **Open a local KK Free Data 0.1f experimental installation from DeepSeek Harness (DSH) with one click.**
 
-This plugin is a launcher. It does not rewrite, bundle, or redistribute the KK Free Data app itself. After you enable it, a **KK Free Data** entry appears at the foot of DSH's left sidebar. Clicking it starts or reuses the local Streamlit service and opens the original interface in your system browser or in DSH's right-sidebar Browser.
+Local Visualization of U.S. Inpatient Surgery Trends, 2016–2023
+
+
+
+
+
 
 ![KK Free Data opened in DSH's right-sidebar Browser](docs/preview.svg)
 
