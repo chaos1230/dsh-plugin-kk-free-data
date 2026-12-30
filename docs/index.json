@@ -36,9 +36,11 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798616086,
+          "publishTimestamp": 1798617098,
           "source": {
-            "type": "npm"
+            "type": "git",
+            "url": "https://github.com/chaos1230/dsh-plugin-kk-free-data",
+            "commit": "17d47b41bb3954c29e91546f396493061014f4d0"
           },
           "engines": {
             "dsh": "^0.4.0-rc.1"
