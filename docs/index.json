@@ -16,8 +16,8 @@
         "zh": "KK Free Data"
       },
       "description": {
-        "en": "Launch a local KK Free Data 0.1f experimental installation from DSH in the system browser or DSH's right sidebar. Requires the KK Free Data app and its Python environment installed separately.",
-        "zh": "在 DSH 中一键打开本地 KK Free Data 0.1f 实验版（系统浏览器或 DSH 右侧栏）。需要另行安装 KK Free Data 及其 Python 环境。"
+        "en": "Open the local KK Free Data 0.1f experimental app from DSH — local visualization of U.S. inpatient surgery trends, 2016–2023. Opens in the system browser or DSH's right sidebar and starts or reuses the local Streamlit service; the app and its Python environment are installed separately.",
+        "zh": "在 DSH 中一键打开本地 KK Free Data 0.1f 实验版，本地可视化 2016–2023 美国住院手术量趋势。支持系统浏览器或 DSH 右侧栏，自动启动或复用本地 Streamlit 服务；需另行安装应用及其 Python 环境。"
       },
       "icon": "icons/kk-free-data.svg",
       "author": "Jiakai",
@@ -30,17 +30,18 @@
           "kk-free-data",
           "streamlit",
           "medical-data",
+          "surgery-trends",
           "launcher"
         ]
       },
       "versions": [
         {
           "version": "1.0.0",
-          "publishTimestamp": 1798618421,
+          "publishTimestamp": 1798618516,
           "source": {
             "type": "git",
             "url": "https://github.com/chaos1230/dsh-plugin-kk-free-data",
-            "commit": "dd8fc2a4ab1c1c5c07958fa7ad598156b1635348"
+            "commit": "f2924b73c9b13eebd080499a2753d491787cb597"
           },
           "engines": {
             "dsh": "^0.4.0-rc.1"
