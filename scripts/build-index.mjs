@@ -4,13 +4,17 @@
  * the official DSH market index format parser.
  *
  * Usage:
- *   node scripts/build-index.mjs
- *   node scripts/build-index.mjs --source git --git-url https://github.com/OWNER/REPO --commit <40-hex>
+ *   node scripts/build-index.mjs                 # git source at the current HEAD (default)
+ *   node scripts/build-index.mjs --source npm    # install the published npm package instead
+ *   node scripts/build-index.mjs --commit <40-hex> --git-url <https repo URL>
  *   node scripts/build-index.mjs --timestamp 1790000000
  *
- * npm e.g. `--source npm --registry https://registry.example.com/`.
+ * The default git source uses `package.json`'s repository URL (without `.git`)
+ * and the current `HEAD` commit. Commit code changes before rebuilding the
+ * index, then commit the generated docs/index.json afterwards.
  */
 
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -28,7 +32,15 @@ function isPlaceholder(value) {
   return typeof value === 'string' && /YOUR_GITHUB_USER/i.test(value)
 }
 
-const sourceType = arg('--source', 'npm')
+function gitHead() {
+  try {
+    return execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim()
+  } catch {
+    throw new Error('Cannot read the current git HEAD. Pass --commit <40-hex> or run --source npm.')
+  }
+}
+
+const sourceType = arg('--source', 'git')
 const timestamp = Number(arg('--timestamp', Math.floor(Date.now() / 1000)))
 if (!Number.isInteger(timestamp) || timestamp < 0 || timestamp >= 1e11) {
   throw new Error('--timestamp must be an integer Unix time in seconds below 10^11')
@@ -39,11 +51,15 @@ if (sourceType === 'npm') {
   const registry = arg('--registry', '')
   source = registry === '' ? { type: 'npm' } : { type: 'npm', registry }
 } else if (sourceType === 'git') {
-  const url = arg('--git-url', '')
-  const commit = arg('--commit', '')
+  const url = arg('--git-url', String(pkg.repository?.url ?? '').replace(/\.git$/, ''))
+  const commit = arg('--commit', gitHead())
   const gitPath = arg('--git-path', '')
-  if (!/^https:\/\//.test(url)) throw new Error('--git-url must be an absolute https URL')
-  if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('--commit must be a full lowercase 40-hex commit SHA')
+  if (!/^https:\/\//.test(url)) {
+    throw new Error('Git source needs an absolute https repository URL: pass --git-url or set package.json repository.url')
+  }
+  if (!/^[0-9a-f]{40}$/.test(commit)) {
+    throw new Error('--commit must be a full lowercase 40-hex commit SHA')
+  }
   source = { type: 'git', url, commit, ...(gitPath === '' ? {} : { path: gitPath }) }
 } else {
   throw new Error('--source must be npm or git')
@@ -106,6 +122,7 @@ fs.writeFileSync(path.join(outDir, '.nojekyll'), '', 'utf8')
 console.log(`wrote ${path.relative(root, path.join(outDir, 'index.json'))}`)
 console.log(`plugin: ${pkg.name}@${pkg.version} (${sourceType})`)
 console.log(`engines.dsh: ${plugin.versions[0].engines.dsh}`)
+if (sourceType === 'git') console.log(`git source: ${source.url} @ ${source.commit}`)
 console.log('official @deepseek-ai/dsh-plugin-market-index parser: OK')
-console.log('after pushing to GitHub with Pages enabled from /docs:')
+console.log('after pushing to GitHub (Pages workflow, or Settings -> Pages -> /docs):')
 console.log('  https://chaos1230.github.io/dsh-plugin-kk-free-data/index.json')

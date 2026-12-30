@@ -33,6 +33,8 @@ Chinese: [README.md](README.md) · Publishing to npm and GitHub Pages: [PUBLISHI
 
 ### Option A: custom plugin index (recommended)
 
+The GitHub Pages index in this repository uses a **Git install source**: users install the commit that `docs/index.json` names straight from this repository, so **no npm publish is required**.
+
 1. In DSH, open **Plugins** and turn on **Custom plugin indexes** under Experimental plugins.
 2. Open **Discover** → **Manage index sources** and add:
 
@@ -40,10 +42,10 @@ Chinese: [README.md](README.md) · Publishing to npm and GitHub Pages: [PUBLISHI
    https://chaos1230.github.io/dsh-plugin-kk-free-data/index.json
    ```
 
-   (This is the publisher's GitHub Pages index; it does not exist until published.)
+   (This is this repository's GitHub Pages index; a push to `main` deploys it through `.github/workflows/pages.yml`, usually within 1–2 minutes.)
 3. Find **KK Free Data** in Discover, confirm the source, install, and enable it.
 
-### Option B: from npm
+### Option B: from npm (optional)
 
 In **Plugins → Add plugin**, enter (or use `dsh plugin add`):
 
@@ -51,7 +53,7 @@ In **Plugins → Add plugin**, enter (or use `dsh plugin add`):
 dsh-plugin-kk-free-data
 ```
 
-> The package must be published to npm, and its name and version must match the index entry.
+> Only works when the package has been published to npm; the current GitHub Pages index does not depend on npm. The npm name and version must match the index entry.
 
 ### Option C: local directory
 
@@ -136,11 +138,11 @@ The repository includes a Host integration test. It starts the real `app21.py` o
 ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" test/host-route.test.mjs
 ```
 
-`npm run build:index` regenerates the index and validates it with the official `@deepseek-ai/dsh-plugin-market-index` parser.
+`npm run build:index` regenerates the index (Git source at the current commit by default; pass `--source npm` to switch to npm) and validates it with the official `@deepseek-ai/dsh-plugin-market-index` parser.
 
 ## Publishing
 
-See [PUBLISHING.md](PUBLISHING.md) for replacing the repository placeholders, `npm publish`, generating the index, enabling GitHub Pages, and optional dsh.so submission notes.
+See [PUBLISHING.md](PUBLISHING.md) for optional `npm publish`, rebuilding the index and GitHub Pages, and optional dsh.so submission notes.
 
 ## License
 

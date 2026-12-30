@@ -33,6 +33,8 @@ English: [README.en.md](README.en.md) · 发布到 npm / GitHub Pages：见 [PUB
 
 ### 方式 A：通过自定义插件索引（推荐）
 
+本仓库的 GitHub Pages 索引使用 **Git 安装源**：用户直接从本仓库安装 `docs/index.json` 指定的 commit，**不需要先发布 npm**。
+
 1. 在 DSH 中打开 **Plugins**，在“实验性插件”下开启 **自定义插件索引**（Custom plugin indexes）；
 2. 打开 **Discover** → **管理索引源**，添加：
 
@@ -40,10 +42,10 @@ English: [README.en.md](README.en.md) · 发布到 npm / GitHub Pages：见 [PUB
    https://chaos1230.github.io/dsh-plugin-kk-free-data/index.json
    ```
 
-   （这是发布者的 GitHub Pages 索引地址；未发布前不可用。）
+   （这是本仓库的 GitHub Pages 索引地址；推送到 `main` 后由 `.github/workflows/pages.yml` 自动部署，首次约需 1–2 分钟。）
 3. 在 Discover 中找到 **KK Free Data**，确认来源后安装并启用。
 
-### 方式 B：从 npm 安装
+### 方式 B：从 npm 安装（可选）
 
 在 DSH 的 **Plugins → 添加插件** 中输入包名（或使用 `dsh plugin add`）：
 
@@ -51,7 +53,7 @@ English: [README.en.md](README.en.md) · 发布到 npm / GitHub Pages：见 [PUB
 dsh-plugin-kk-free-data
 ```
 
-> 需要该包已发布到 npm。npm 包名、版本与索引条目必须一致。
+> 仅当该包已发布到 npm 时可用；当前的 GitHub Pages 索引不依赖 npm。npm 包名、版本与索引条目必须一致。
 
 ### 方式 C：本地目录安装
 
@@ -142,11 +144,11 @@ export KK_FREE_DATA_DIR="/absolute/path/to/KK Free Data"
 ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" test/host-route.test.mjs
 ```
 
-索引可用 `npm run build:index`（会调用官方 `@deepseek-ai/dsh-plugin-market-index` 解析器校验）。
+索引可用 `npm run build:index` 重新生成（默认 Git 源，指向当前 commit；`node scripts/build-index.mjs --source npm` 可切换为 npm 源），两种方式都会调用官方 `@deepseek-ai/dsh-plugin-market-index` 解析器校验。
 
 ## 发布
 
-见 [PUBLISHING.md](PUBLISHING.md)：包括替换仓库占位符、`npm publish`、生成索引、开启 GitHub Pages 和可选的 dsh.so 提交说明。
+见 [PUBLISHING.md](PUBLISHING.md)：包括可选的 `npm publish`、索引重建与 GitHub Pages、以及 dsh.so 提交说明。
 
 ## 许可证
 

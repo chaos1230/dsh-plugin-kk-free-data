@@ -1,15 +1,21 @@
 # 发布说明（PUBLISHING）
 
-本文件说明如何把 `dsh-plugin-kk-free-data` 发布到 npm、GitHub 和自定义插件索引（GitHub Pages），以及可选的 dsh.so 社区市场提交。
+本文件说明 `dsh-plugin-kk-free-data` 发布到 GitHub、GitHub Pages 自定义插件索引，以及可选的 npm 和 dsh.so 社区市场的步骤。
 
-> 当前工作区已经准备好：公开包名、`license`、README、Config、自动探测、`docs/index.json` 与校验脚本；本机已生成 SSH key、添加 `origin`，GitHub 空仓库 `chaos1230/dsh-plugin-kk-free-data` 已建好。  
-> **仍需你完成**：把本机 SSH 公钥加到 GitHub 并推送；`npm login` 后 `npm publish`；开启 GitHub Pages。本机没有 npm 登录，无法代发 npm。
+> **当前状态**
+>
+> - GitHub 仓库已创建并推送：<https://github.com/chaos1230/dsh-plugin-kk-free-data>，分支 `main`。
+> - 已生成 SSH key（`~/.ssh/id_ed25519`）、添加 `origin`，并成功推送。
+> - `docs/index.json` 使用 **Git 安装源**（直接安装仓库中指定 commit 的插件，**不需要 npm publish**）。
+> - `.github/workflows/pages.yml` 会在推送到 `main` 时尝试自动启用并部署 GitHub Pages。
+> - npm 发布是**可选的**，见第 2 节。
+> - 本机没有 npm；如需 npm 发布，请先安装 Node.js（自带 npm）。
 
 ---
 
-## 0. 发布前检查（仓库信息已按 chaos1230 填好）
+## 0. 发布前检查
 
-`package.json` 的仓库信息当前为：
+`package.json` 已按 `chaos1230` 填好仓库信息：
 
 ```json
 "homepage": "https://github.com/chaos1230/dsh-plugin-kk-free-data#readme",
@@ -28,31 +34,27 @@
   - `cordis.patch.yml` 中的行 `name`（必须与包名一致）；
   - `locale/*.json` 或其它引用包名的地方。
 
-`npm publish` 前会运行 `scripts/prepublish.mjs`；仓库信息已填好，可先用 `node scripts/prepublish.mjs` 预检（应输出 publish checks passed）。如果占位符、`private`、许可证或作者有问题，发布会直接失败并列出需要修改的字段。
+`npm publish` 前会运行 `scripts/prepublish.mjs`；当前仓库信息已填好，可先用 `node scripts/prepublish.mjs` 预检（应输出 `publish checks passed`）。如果占位符、`private`、许可证或作者有问题，发布会失败并列出需要修改的字段。
 
 > 发布前请确认 `appDir` 没有出现在仓库里。本包默认 `appDir: ""`（自动探测）；本机的实际路径在 profile 的 `cordis.patch.yml` 覆盖里，不在这个包中。
 
 ---
 
-## 1. 创建 GitHub 仓库并推送
+## 1. GitHub 仓库与推送（已完成）
 
-1. 在 GitHub 新建公开仓库 `dsh-plugin-kk-free-data`（不要勾选 README / .gitignore / license，本目录已有）。
-2. 建议添加仓库 topic：`dsh-plugin`、`deepseek-harness`（dsh.so 等社区目录会据此自动发现）。
-3. 本地初始化并推送：
+GitHub 仓库已创建并推送。之后更新代码时，直接：
 
 ```bash
-cd /path/to/dsh-plugin-kk-free-data
-git init -b main
-git add .
-git commit -m "Initial release: KK Free Data DSH plugin 1.0.0"
-git remote add origin git@github.com:<chaos1230>/dsh-plugin-kk-free-data.git
-git push -u origin main
+cd /Users/gongsunxiaocai/Desktop/neurovascular-tracker/dsh-plugin/kk-free-data
+git add -A
+git commit -m "Describe the change"
+git push
 ```
 
-如果本机已经初始化过 git（工作区已有一个初始 commit），只需：
+如果在另一台机器上重新初始化：
 
 ```bash
-git remote add origin git@github.com:<chaos1230>/dsh-plugin-kk-free-data.git
+git remote add origin git@github.com:chaos1230/dsh-plugin-kk-free-data.git
 git push -u origin main
 ```
 
@@ -60,12 +62,14 @@ git push -u origin main
 
 ---
 
-## 2. 发布到 npm
+## 2. 可选：发布到 npm
+
+当前索引不需要 npm。只有当你希望用户也可以用 `npm install` / `npm publish` 方式安装时才需要：
 
 ```bash
 npm login
-npm install          # 安装依赖（含开发和索引校验依赖）
-npm run build:index  # 可选：发布后重新生成索引，见第 3 步
+npm install
+npm run build:index -- --source npm   # 仅当想让索引改为 npm 源时
 npm publish --access public
 ```
 
@@ -78,65 +82,81 @@ npm view dsh-plugin-kk-free-data dist.tarball
 
 说明：
 
-- `private` 已移除；`license` 为 MIT；运行依赖只有 `@deepseek-ai/schemastery`（DSH 插件的 Config schema 使用）。
-- 包内 `files` 会包含 `index.js`、`client.js`、`cordis.patch.yml`、`locale/*.json`、`docs/`、`icon.svg`、`LICENSE`、`README*.md`；不包含 `test/`、`scripts/`、`node_modules/`。
-- 如果不想发布到 npm，可只使用第 3 步的 Git 源（`--source git`）。
+- `private` 已移除；`license` 为 MIT；运行依赖只有 `@deepseek-ai/schemastery`。
+- 包内 `files` 包含 `index.js`、`client.js`、`cordis.patch.yml`、`locale/*.json`、`docs/`、`icon.svg`、`LICENSE`、`README*.md`；不包含 `test/`、`scripts/`、`node_modules/`。
+- 发布 npm 后，如果想改用 npm 安装源：运行 `node scripts/build-index.mjs --source npm`，提交并推送 `docs/index.json`。
 
 ---
 
 ## 3. 生成并发布插件索引（GitHub Pages）
 
-`docs/index.json` 使用 DSH 的 format 1，并已用官方解析器 `@deepseek-ai/dsh-plugin-market-index` 校验通过。发布 npm 后建议重新生成一次，让 `publishTimestamp` 接近真实发布时间：
+### 默认：Git 安装源
 
-```bash
-npm install
-npm run build:index
+`docs/index.json` 使用 DSH 的 format 1，并已用官方解析器 `@deepseek-ai/dsh-plugin-market-index` 校验通过。默认索引条目为：
+
+```json
+"source": { "type": "git", "url": "https://github.com/chaos1230/dsh-plugin-kk-free-data", "commit": "<40位commit>" }
 ```
 
-等价于：
+更新索引的推荐顺序（先提交代码，再让索引指向该提交）：
 
 ```bash
-node scripts/build-index.mjs
-```
+# 1. 提交代码/文档改动
+git add -A
+git commit -m "Describe the code change"
 
-默认索引条目指向 npm：`"source": { "type": "npm" }`，安装时 DSH 会安装 `dsh-plugin-kk-free-data@1.0.0`。
+# 2. 重新生成索引：默认读取当前 HEAD 和 package.json 的 repository.url
+npm install          # 首次需要安装开发依赖；已有 node_modules 可跳过
+npm run build:index  # 等价于 node scripts/build-index.mjs
 
-如果只通过 Git 分发，用 Git 源：
-
-```bash
-node scripts/build-index.mjs \
-  --source git \
-  --git-url https://github.com/<chaos1230>/dsh-plugin-kk-free-data \
-  --commit <40位小写commit SHA>
-```
-
-（包在子目录时加 `--git-path path/to/pkg`；也可用 `--timestamp <unix秒>` 指定时间。）
-
-提交并推送索引文件：
-
-```bash
+# 3. 提交并推送索引
 git add docs/index.json docs/icons/kk-free-data.svg docs/.nojekyll
 git commit -m "Update plugin index"
 git push
 ```
 
-然后开启 GitHub Pages：
+说明：
 
-1. 仓库 **Settings → Pages**；
-2. **Build and deployment** 的 Source 选 **Deploy from a branch**；
-3. Branch 选 `main`，Folder 选 **/docs**，保存；
-4. 等部署完成后访问：
+- 索引会指向上一步的代码提交（运行 `build:index` 时的 `HEAD`）；之后再提交 `docs/index.json` 是正常的，不影响安装。
+- 也可以显式指定：
 
-   ```text
-   https://<chaos1230>.github.io/dsh-plugin-kk-free-data/index.json
-   ```
+  ```bash
+  node scripts/build-index.mjs \
+    --source git \
+    --git-url https://github.com/chaos1230/dsh-plugin-kk-free-data \
+    --commit <40位小写 commit SHA>
+  ```
+
+- 包在子目录时加 `--git-path path/to/pkg`；`--timestamp <unix秒>` 可指定发布时间。
+- 当前工作区已经有 `node_modules`。如果机器上没有独立的 Node.js，可在 DSH 的 shell 环境里用自带的 Electron Node 运行：`ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" scripts/build-index.mjs`。
+
+### GitHub Pages 部署
+
+仓库包含 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)，推送到 `main` 后会：
+
+1. 尝试通过 API 自动启用 Pages（`actions/configure-pages` 的 `enablement: true`）；
+2. 上传 `docs/` 目录；
+3. 部署到 GitHub Pages。
+
+部署完成后索引地址为：
+
+```text
+https://chaos1230.github.io/dsh-plugin-kk-free-data/index.json
+```
 
 要求：
 
-- 必须是 HTTPS，返回 **200**，**不能有重定向**（DSH 对索引请求使用 `redirect: "error"`；不要加尾斜杠）；
+- 必须是 HTTPS、返回 **200**、**不能有重定向**（DSH 对索引请求使用 `redirect: "error"`；不要加尾斜杠）；
 - 图标用相对路径 `icons/kk-free-data.svg`，会相对于索引 URL 解析；
 - 可用 `curl -i` 检查状态码和 `content-type: application/json`；
-- 如果你的 GitHub Pages 使用了自定义域名，把 README 中的索引 URL 同步替换。
+- 如果使用自定义域名，把 README 中的索引 URL 同步替换。
+
+**如果 Actions 失败**（例如仓库设置不允许 workflow 自动启用 Pages）：
+
+1. 打开仓库 **Settings → Pages**；
+2. 最简单：**Build and deployment → Source** 选 **Deploy from a branch**，Branch 选 `main`，Folder 选 **/docs**，保存；
+3. 等部署完成后访问上面的索引 URL；
+4. 此时可删除或停用 `.github/workflows/pages.yml`，避免后续推送再出现失败的 workflow 记录。
 
 > DSH 不内置任何官方索引源；用户需要打开 **Plugins → 实验性插件 → 自定义插件索引**，再在 **Discover → 管理索引源** 里添加你的索引 URL。索引是第三方内容，DSH 只校验格式与兼容性，不验证声明；用户安装前会看到确认框。
 
@@ -144,17 +164,18 @@ git push
 
 ## 4. 发布前/发布后自测清单
 
-1. **索引格式**：`npm run build:index` 通过（官方 parser）；`docs/index.json` 中的 `name`、`version`、`engines.dsh` 与 `package.json` 一致。
-2. **npm 安装**：在 DSH **Plugins → 添加插件** 输入 `dsh-plugin-kk-free-data`，或 `dsh plugin add`；确认能安装并启用。
-3. **索引安装**：开启自定义插件索引 → 添加索引 URL → Discover 能看到 → 安装成功。
-4. **首次设置**：
+1. **索引格式**：`npm run build:index` 通过（官方 parser）；`docs/index.json` 中的 `name`、`version`、`engines.dsh` 与 `package.json` 一致，Git 源 `commit` 指向已推送的提交。
+2. **Pages 可访问**：`https://chaos1230.github.io/dsh-plugin-kk-free-data/index.json` 返回 200（无重定向），`icons/kk-free-data.svg` 返回 200。
+3. **索引安装**：在 DSH 开启自定义插件索引 → 添加索引 URL → Discover 能看到 **KK Free Data** → 安装成功。
+4. **可选 npm 安装**：若已发布 npm，在 DSH **Plugins → 添加插件** 输入 `dsh-plugin-kk-free-data`，或 `dsh plugin add`；确认能安装并启用。
+5. **首次设置**：
    - 把 KK Free Data 放到 `~/KK Free Data`（含 `.venv`）应能自动探测；
    - 用 `KK_FREE_DATA_DIR` 或 profile `cordis.patch.yml` 覆盖也应生效；
    - 未配置/找不到应用时，点击按钮应看到 `app-dir-unset` 的本地化错误提示，而不是崩溃。
-5. **主按钮**：打开系统浏览器 → 原版界面；上传、下载（PDF 手册、CSV）正常。
-6. **右侧小面板按钮**：有会话时打开 DSH 右侧栏 Browser；首次有下载限制提示；无会话时回退系统浏览器并提示。
-7. **生命周期**：停用插件后 8501 服务停止；重新启用后由 DSH Host 启动；手动启动的 8501 服务不会被停用误杀。
-8. **Host 测试**：
+6. **主按钮**：打开系统浏览器 → 原版界面；上传、下载（PDF 手册、CSV）正常。
+7. **右侧小面板按钮**：有会话时打开 DSH 右侧栏 Browser；首次有下载限制提示；无会话时回退系统浏览器并提示。
+8. **生命周期**：停用插件后 8501 服务停止；重新启用后由 DSH Host 启动；手动启动的 8501 服务不会被停用误杀。
+9. **Host 测试**：
 
    ```bash
    ELECTRON_RUN_AS_NODE=1 "$DSH_NODE_EXECUTABLE" test/host-route.test.mjs
@@ -162,7 +183,7 @@ git push
 
    （没有 DSH 环境时用 `node test/host-route.test.mjs`，需要 Node 20+。）
 
-9. **干净机器**：建议在一个新的 DSH profile / 另一台机器上完整试一次，确认不依赖你本机的路径或环境变量。
+10. **干净机器**：建议在一个新的 DSH profile / 另一台机器上完整试一次，确认不依赖你本机的路径或环境变量。
 
 ---
 
@@ -186,8 +207,8 @@ dsh.so 是独立社区项目（不是 DeepSeek 官方），有独立的提交、
 注意（以提交时实际结果为准）：
 
 - 本插件会通过 `child_process` 启动本地 Python 并调用 `lsof` / `ps`，静态扫描可能把它归为“代码执行 / shell 调用”类风险，需要人工复核；dsh.so 主索引只收低风险且通过安装验证的条目。
-- 它的 L4/L5 在 Clean 容器里验证。**没有 KK Free Data 应用和 Python 环境时，插件可能只能加载（L4），无法完成 L5 真实运行**。如果希望稳定通过验证，需要把应用（不含原始数据）一并发布/随插件分发，或至少提供清晰的安装方式和可复现的运行环境。目前的插件定位是“已安装 KK Free Data 的用户的启动器”，请在提交说明里写清楚这个前置条件。
-- dsh.so 的提交检查针对已发布的 npm tarball 或 GitHub 仓库；先把第 1–3 步做完，再提交仓库 URL 或 npm 包名。
+- 它的 L4/L5 在干净容器里验证。**没有 KK Free Data 应用和 Python 环境时，插件可能只能加载（L4），无法完成 L5 真实运行**。如果希望稳定通过验证，需要把应用（不含原始数据）一并发布/随插件分发，或至少提供清晰的安装方式和可复现的运行环境。目前的插件定位是“已安装 KK Free Data 的用户的启动器”，请在提交说明里写清楚这个前置条件。
+- 可以先用 GitHub 仓库地址（或发布 npm 后用 npm 包名）提交；先把第 1–3 步做完，并在提交页的 checker 里确认扫描结果。
 
 ---
 
@@ -205,8 +226,7 @@ dsh.so 是独立社区项目（不是 DeepSeek 官方），有独立的提交、
 
 ## 7. 后续升级
 
-1. 修改代码，更新 `package.json` 的 `version`（SemVer），必要的话更新 `engines.dsh`；
-2. npm 发布新版本；
-3. 重新运行 `npm run build:index` 更新 `publishTimestamp`/版本（Git 源则更新 `--commit`）；
-4. 提交并推送，确认 GitHub Pages 已更新；
-5. 若已提交 dsh.so，按站点提示更新。
+1. 修改代码，更新 `package.json` 的 `version`（SemVer），必要的话更新 `engines.dsh`；提交并推送代码；
+2. 运行 `npm run build:index`（默认 Git 源，指向当前 HEAD）并提交推送 `docs/index.json`；如果使用 npm 安装源，则先 `npm publish --access public`，再 `node scripts/build-index.mjs --source npm`；
+3. 等 GitHub Pages 自动更新（或在 Actions 里手动运行 workflow），确认索引 URL 返回新版本；
+4. 若已提交 dsh.so，按站点提示更新。
