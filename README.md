@@ -8,6 +8,12 @@
 
 U.S. Inpatient Surgery Trends, 2016–2023 
 
+<img width="416" height="175" alt="image" src="https://github.com/user-attachments/assets/283ad187-9545-4af1-9f53-79398bee600f" />
+
+<img width="416" height="179" alt="image" src="https://github.com/user-attachments/assets/5aef6fdf-c322-4f92-af5f-319f577fa6e0" />
+
+<img width="416" height="168" alt="image" src="https://github.com/user-attachments/assets/8ecafdc0-7767-4f48-88af-5edefa800e21" />
+
 
 ![在 DSH 右侧栏中打开 KK Free Data](docs/preview.svg)
 
