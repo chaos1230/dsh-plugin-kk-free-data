@@ -7,7 +7,7 @@
 > - GitHub 仓库已创建并推送：<https://github.com/chaos1230/dsh-plugin-kk-free-data>，分支 `main`。
 > - 已生成 SSH key（`~/.ssh/id_ed25519`）、添加 `origin`，并成功推送。
 > - `docs/index.json` 使用 **Git 安装源**（直接安装仓库中指定 commit 的插件，**不需要 npm publish**）。
-> - `.github/workflows/pages.yml` 会在推送到 `main` 时尝试自动启用并部署 GitHub Pages。
+> - GitHub Pages 需在仓库 **Settings → Pages** 选择 `Deploy from a branch` → `main` / `/docs` 后生效（自动启用 Pages 的 workflow 尝试被 GitHub 拒绝，已移除）。
 > - npm 发布是**可选的**，见第 2 节。
 > - 本机没有 npm；如需 npm 发布，请先安装 Node.js（自带 npm）。
 
@@ -132,13 +132,12 @@ git push
 
 ### GitHub Pages 部署
 
-仓库包含 [`.github/workflows/pages.yml`](.github/workflows/pages.yml)，推送到 `main` 后会：
+`docs/` 目录直接作为 GitHub Pages 的 `/docs` 目录发布。首次需要手动启用：
 
-1. 尝试通过 API 自动启用 Pages（`actions/configure-pages` 的 `enablement: true`）；
-2. 上传 `docs/` 目录；
-3. 部署到 GitHub Pages。
-
-部署完成后索引地址为：
+1. 打开仓库 **Settings → Pages**；
+2. **Build and deployment → Source** 选 **Deploy from a branch**；
+3. **Branch** 选 `main`，**Folder** 选 **/docs**，点击 **Save**；
+4. 等 1–2 分钟部署完成后访问：
 
 ```text
 https://chaos1230.github.io/dsh-plugin-kk-free-data/index.json
@@ -150,13 +149,6 @@ https://chaos1230.github.io/dsh-plugin-kk-free-data/index.json
 - 图标用相对路径 `icons/kk-free-data.svg`，会相对于索引 URL 解析；
 - 可用 `curl -i` 检查状态码和 `content-type: application/json`；
 - 如果使用自定义域名，把 README 中的索引 URL 同步替换。
-
-**如果 Actions 失败**（例如仓库设置不允许 workflow 自动启用 Pages）：
-
-1. 打开仓库 **Settings → Pages**；
-2. 最简单：**Build and deployment → Source** 选 **Deploy from a branch**，Branch 选 `main`，Folder 选 **/docs**，保存；
-3. 等部署完成后访问上面的索引 URL；
-4. 此时可删除或停用 `.github/workflows/pages.yml`，避免后续推送再出现失败的 workflow 记录。
 
 > DSH 不内置任何官方索引源；用户需要打开 **Plugins → 实验性插件 → 自定义插件索引**，再在 **Discover → 管理索引源** 里添加你的索引 URL。索引是第三方内容，DSH 只校验格式与兼容性，不验证声明；用户安装前会看到确认框。
 
@@ -228,5 +220,5 @@ dsh.so 是独立社区项目（不是 DeepSeek 官方），有独立的提交、
 
 1. 修改代码，更新 `package.json` 的 `version`（SemVer），必要的话更新 `engines.dsh`；提交并推送代码；
 2. 运行 `npm run build:index`（默认 Git 源，指向当前 HEAD）并提交推送 `docs/index.json`；如果使用 npm 安装源，则先 `npm publish --access public`，再 `node scripts/build-index.mjs --source npm`；
-3. 等 GitHub Pages 自动更新（或在 Actions 里手动运行 workflow），确认索引 URL 返回新版本；
+3. 等 GitHub Pages 从 `/docs` 重新部署（通常 1–2 分钟），确认索引 URL 返回新版本；
 4. 若已提交 dsh.so，按站点提示更新。

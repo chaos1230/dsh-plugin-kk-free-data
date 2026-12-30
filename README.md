@@ -42,7 +42,7 @@ English: [README.en.md](README.en.md) · 发布到 npm / GitHub Pages：见 [PUB
    https://chaos1230.github.io/dsh-plugin-kk-free-data/index.json
    ```
 
-   （这是本仓库的 GitHub Pages 索引地址；推送到 `main` 后由 `.github/workflows/pages.yml` 自动部署，首次约需 1–2 分钟。）
+   （这是本仓库的 GitHub Pages 索引地址；需先在仓库 Settings → Pages 选择 `Deploy from a branch` → `main` / `/docs` 后才能访问。）
 3. 在 Discover 中找到 **KK Free Data**，确认来源后安装并启用。
 
 ### 方式 B：从 npm 安装（可选）

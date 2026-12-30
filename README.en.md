@@ -42,7 +42,7 @@ The GitHub Pages index in this repository uses a **Git install source**: users i
    https://chaos1230.github.io/dsh-plugin-kk-free-data/index.json
    ```
 
-   (This is this repository's GitHub Pages index; a push to `main` deploys it through `.github/workflows/pages.yml`, usually within 1–2 minutes.)
+   (This is this repository's GitHub Pages index; enable it first in Settings → Pages with `Deploy from a branch` → `main` / `/docs`.)
 3. Find **KK Free Data** in Discover, confirm the source, install, and enable it.
 
 ### Option B: from npm (optional)
