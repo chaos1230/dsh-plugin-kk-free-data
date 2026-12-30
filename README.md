@@ -8,6 +8,8 @@
 
 仅供个人研究、学习使用
 
+不内置数据、不代为分发、不商业使用、不导出原始记录
+
 U.S. Inpatient Surgery Trends, 2016–2023 
 
 <img width="416" height="175" alt="image" src="https://github.com/user-attachments/assets/283ad187-9545-4af1-9f53-79398bee600f" />
