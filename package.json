@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-kk-free-data",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Launch a local KK Free Data 0.1f experimental installation from DSH — local visualization of U.S. inpatient surgery trends, 2016–2023 — in the system browser or DSH's right sidebar.",
   "license": "MIT",
   "author": "Jiakai",
