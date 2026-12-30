@@ -1,0 +1,50 @@
+{
+  "format": 1,
+  "title": {
+    "en": "Jiakai's DSH plugins",
+    "zh": "Jiakai 的 DSH 插件"
+  },
+  "description": {
+    "en": "Local-first tools for DeepSeek Harness.",
+    "zh": "为 DeepSeek Harness 提供的本地优先工具。"
+  },
+  "plugins": [
+    {
+      "name": "dsh-plugin-kk-free-data",
+      "title": {
+        "en": "KK Free Data",
+        "zh": "KK Free Data"
+      },
+      "description": {
+        "en": "Launch a local KK Free Data 0.1f experimental installation from DSH in the system browser or DSH's right sidebar. Requires the KK Free Data app and its Python environment installed separately.",
+        "zh": "在 DSH 中一键打开本地 KK Free Data 0.1f 实验版（系统浏览器或 DSH 右侧栏）。需要另行安装 KK Free Data 及其 Python 环境。"
+      },
+      "icon": "icons/kk-free-data.svg",
+      "author": "Jiakai",
+      "homepage": "https://github.com/chaos1230/dsh-plugin-kk-free-data#readme",
+      "repository": {
+        "url": "https://github.com/chaos1230/dsh-plugin-kk-free-data.git"
+      },
+      "metadata": {
+        "keywords": [
+          "kk-free-data",
+          "streamlit",
+          "medical-data",
+          "launcher"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishTimestamp": 1798616086,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}

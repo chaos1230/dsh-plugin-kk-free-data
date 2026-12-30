@@ -1,0 +1,111 @@
+#!/usr/bin/env node
+/**
+ * Build docs/index.json for the GitHub Pages plugin index and validate it with
+ * the official DSH market index format parser.
+ *
+ * Usage:
+ *   node scripts/build-index.mjs
+ *   node scripts/build-index.mjs --source git --git-url https://github.com/OWNER/REPO --commit <40-hex>
+ *   node scripts/build-index.mjs --timestamp 1790000000
+ *
+ * npm e.g. `--source npm --registry https://registry.example.com/`.
+ */
+
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { parseMarketIndex } from '@deepseek-ai/dsh-plugin-market-index'
+
+const root = path.resolve(fileURLToPath(new URL('..', import.meta.url)))
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
+
+function arg(name, fallback) {
+  const index = process.argv.indexOf(name)
+  return index >= 0 && index + 1 < process.argv.length ? process.argv[index + 1] : fallback
+}
+
+function isPlaceholder(value) {
+  return typeof value === 'string' && /YOUR_GITHUB_USER/i.test(value)
+}
+
+const sourceType = arg('--source', 'npm')
+const timestamp = Number(arg('--timestamp', Math.floor(Date.now() / 1000)))
+if (!Number.isInteger(timestamp) || timestamp < 0 || timestamp >= 1e11) {
+  throw new Error('--timestamp must be an integer Unix time in seconds below 10^11')
+}
+
+let source
+if (sourceType === 'npm') {
+  const registry = arg('--registry', '')
+  source = registry === '' ? { type: 'npm' } : { type: 'npm', registry }
+} else if (sourceType === 'git') {
+  const url = arg('--git-url', '')
+  const commit = arg('--commit', '')
+  const gitPath = arg('--git-path', '')
+  if (!/^https:\/\//.test(url)) throw new Error('--git-url must be an absolute https URL')
+  if (!/^[0-9a-f]{40}$/.test(commit)) throw new Error('--commit must be a full lowercase 40-hex commit SHA')
+  source = { type: 'git', url, commit, ...(gitPath === '' ? {} : { path: gitPath }) }
+} else {
+  throw new Error('--source must be npm or git')
+}
+
+const homepage = isPlaceholder(pkg.homepage) ? undefined : pkg.homepage
+const repositoryUrl = pkg.repository?.url
+const repository = isPlaceholder(repositoryUrl)
+  ? undefined
+  : { url: repositoryUrl, ...(pkg.repository?.directory ? { directory: pkg.repository.directory } : {}) }
+
+const plugin = {
+  name: pkg.name,
+  title: { en: 'KK Free Data', zh: 'KK Free Data' },
+  description: {
+    en: 'Launch a local KK Free Data 0.1f experimental installation from DSH in the system browser or DSH\'s right sidebar. Requires the KK Free Data app and its Python environment installed separately.',
+    zh: '在 DSH 中一键打开本地 KK Free Data 0.1f 实验版（系统浏览器或 DSH 右侧栏）。需要另行安装 KK Free Data 及其 Python 环境。',
+  },
+  icon: 'icons/kk-free-data.svg',
+  author: typeof pkg.author === 'string' ? pkg.author : undefined,
+  ...(homepage === undefined ? {} : { homepage }),
+  ...(repository === undefined ? {} : { repository }),
+  metadata: {
+    keywords: ['kk-free-data', 'streamlit', 'medical-data', 'launcher'],
+  },
+  versions: [
+    {
+      version: pkg.version,
+      publishTimestamp: timestamp,
+      source,
+      engines: { dsh: pkg.engines?.dsh ?? '^0.4.0-rc.1' },
+    },
+  ],
+}
+
+const index = {
+  format: 1,
+  title: { en: 'Jiakai\'s DSH plugins', zh: 'Jiakai 的 DSH 插件' },
+  description: {
+    en: 'Local-first tools for DeepSeek Harness.',
+    zh: '为 DeepSeek Harness 提供的本地优先工具。',
+  },
+  plugins: [plugin],
+}
+
+// The parser resolves a relative icon against the index URL; use a placeholder
+// origin for validation. The written index keeps the relative icon path.
+const validated = parseMarketIndex(index, 'https://example.invalid/index.json')
+if (validated.plugins.length !== 1 || validated.plugins[0].versions.length !== 1) {
+  throw new Error('unexpected validated index shape')
+}
+
+const outDir = path.join(root, 'docs')
+const iconsDir = path.join(outDir, 'icons')
+fs.mkdirSync(iconsDir, { recursive: true })
+fs.copyFileSync(path.join(root, 'icon.svg'), path.join(iconsDir, 'kk-free-data.svg'))
+fs.writeFileSync(path.join(outDir, 'index.json'), `${JSON.stringify(index, null, 2)}\n`, 'utf8')
+fs.writeFileSync(path.join(outDir, '.nojekyll'), '', 'utf8')
+
+console.log(`wrote ${path.relative(root, path.join(outDir, 'index.json'))}`)
+console.log(`plugin: ${pkg.name}@${pkg.version} (${sourceType})`)
+console.log(`engines.dsh: ${plugin.versions[0].engines.dsh}`)
+console.log('official @deepseek-ai/dsh-plugin-market-index parser: OK')
+console.log('after pushing to GitHub with Pages enabled from /docs:')
+console.log('  https://chaos1230.github.io/dsh-plugin-kk-free-data/index.json')

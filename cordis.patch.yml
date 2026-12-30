@@ -1,0 +1,18 @@
+# DSH bundle patch for KK Free Data 0.1f 实验版.
+# The Host half starts/stops the local Streamlit app; the Client half adds the
+# sidebar launcher.
+#
+# `appDir` defaults to automatic detection: KK_FREE_DATA_DIR, then common
+# folders such as ~/KK Free Data and ~/Desktop/KK Free Data. Override this row
+# in the profile's cordis.patch.yml when the app lives somewhere else:
+#
+# - id: kk-free-data
+#   config:
+#     appDir: /absolute/path/to/KK Free Data
+#     port: 8501
+#
+# A matching profile override replaces the whole config; omitted fields fall
+# back to the schema defaults in index.js.
+- insert:
+    - id: kk-free-data
+      name: dsh-plugin-kk-free-data

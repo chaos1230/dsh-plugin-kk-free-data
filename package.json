@@ -1,0 +1,75 @@
+{
+  "name": "dsh-plugin-kk-free-data",
+  "version": "1.0.0",
+  "description": "Launch a local KK Free Data 0.1f experimental installation from DSH in the system browser or DSH's right sidebar.",
+  "license": "MIT",
+  "author": "Jiakai",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "kk-free-data",
+    "streamlit",
+    "medical-data",
+    "launcher"
+  ],
+  "homepage": "https://github.com/chaos1230/dsh-plugin-kk-free-data#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chaos1230/dsh-plugin-kk-free-data.git"
+  },
+  "bugs": {
+    "url": "https://github.com/chaos1230/dsh-plugin-kk-free-data/issues"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "LICENSE",
+    "README.md",
+    "README.en.md"
+  ],
+  "scripts": {
+    "build:index": "node scripts/build-index.mjs",
+    "prepublishOnly": "node scripts/prepublish.mjs"
+  },
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "~3.21.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/dsh-plugin-market-index": "0.4.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml",
+      "platforms": [
+        "darwin",
+        "linux",
+        "win32"
+      ]
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}
