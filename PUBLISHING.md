@@ -45,7 +45,7 @@
 GitHub 仓库已创建并推送。之后更新代码时，直接：
 
 ```bash
-cd /Users/gongsunxiaocai/Desktop/neurovascular-tracker/dsh-plugin/kk-free-data
+cd /path/to/dsh-plugin-kk-free-data
 git add -A
 git commit -m "Describe the change"
 git push
