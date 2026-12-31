@@ -13,6 +13,16 @@ Local Visualization of U.S. Inpatient Surgery Trends, 2016–2023
 
 Chinese: [README.md](README.md) · Publishing to npm and GitHub Pages: [PUBLISHING.md](PUBLISHING.md)
 
+## Download the app (Windows / macOS)
+
+The plugin only launches the app; **download the app itself from this repository's GitHub Release**:
+
+- Download page: <https://github.com/chaos1230/dsh-plugin-kk-free-data/releases/tag/0.1f>
+- Windows: download the Windows zip from the Release, unzip it, then run `install_deps.bat` → `start_app21.bat`.
+- macOS: download the macOS zip from the Release, run `install_deps.command` → `start_app21.command` (right-click → Open if macOS blocks it).
+
+After unzipping, open the U.S. inpatient surgery trends page and upload the raw data package (.xlsx) shown on the home page. Once it matches, the queries are unlocked.
+
 ## Features
 
 - Adds a **KK Free Data** entry at the foot of the left sidebar (above Settings);

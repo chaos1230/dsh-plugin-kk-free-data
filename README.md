@@ -24,6 +24,16 @@ U.S. Inpatient Surgery Trends, 2016–2023
 
 English: [README.en.md](README.en.md) · 发布到 npm / GitHub Pages：见 [PUBLISHING.md](PUBLISHING.md)
 
+## 下载应用安装包（Windows / macOS）
+
+插件只负责启动应用，**应用本体请从本仓库的 GitHub Release 下载**：
+
+- 下载页：<https://github.com/chaos1230/dsh-plugin-kk-free-data/releases/tag/0.1f>
+- Windows：下载 Release 里的 Windows zip，解压后运行 `install_deps.bat` → `start_app21.bat`；
+- macOS：下载 Release 里的 macOS zip，先运行 `install_deps.command` → 再运行 `start_app21.command`（首次被拦截请右键 → 打开）。
+
+下载解压后，进入“美国住院手术趋势”页上传首页给出的原始数据资料包（.xlsx），匹配成功后即可查询。
+
 ## 功能
 
 - 在 DSH 左侧栏底部（Settings 上方）增加 **KK Free Data** 入口；
